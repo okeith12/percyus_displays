@@ -1,0 +1,18 @@
+{
+  "name": "percyus_displays",
+  "version": "0.1.0",
+  "description": "Shared display stack for Percyus hardware: ST7789 SPI driver (C), a heap-free RGB565 canvas and bitmap/font layer (C++), a screen registry, and debounced button input. Host-testable, no Arduino dependency in the driver or gfx layers.",
+  "keywords": ["display", "st7789", "spi", "tft", "graphics", "esp32", "embedded"],
+  "repository": { "type": "git", "url": "https://github.com/okeith12/percyus_displays.git" },
+  "frameworks": "*",
+  "platforms": "*",
+  "export": { "exclude": ["build", "test/vendor", ".pio"] },
+  "build": {
+    "srcFilter": [
+      "+<st7789/*.c>",
+      "+<storage/*.c>",
+      "+<gfx/*.cpp>"
+    ],
+    "includeDir": "."
+  }
+}
