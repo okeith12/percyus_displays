@@ -9,17 +9,17 @@ Shared display stack for Percyus hardware projects.
 ```
 percyus_displays/
 ├── st7789/     # panel-specific: ST7789 driver + SPI bus seam (C)
-├── gfx/        # broad: canvas, framebuffer, colors, bitmap loader, font (C++)
-├── screen/     # broad: Screen interface + generic ScreenManager (C++)
-├── input/      # broad: debounced button logic, no GPIO dependency (C++)
-├── storage/    # broad: byte-reader seam for loading assets (C)
+├── gfx/        # canvas, framebuffer, colors, bitmap loader, font (C++)
+├── screen/     # Screen interface + generic ScreenManager (C++)
+├── input/      # debounced button logic, no GPIO dependency (C++)
+├── storage/    # byte-reader seam for loading assets (C)
 ├── test/       # host tests + mocks (Unity)
 ├── Makefile    # host test runner
 └── library.json
 ```
 
-Only `st7789/` is tied to a specific panel. Everything else is panel-agnostic —
-a second driver (ILI9341, ST7796) becomes a sibling folder, not a rewrite.
+Only `st7789/` is tied to a specific panel. Everything else is panel-agnostic,
+so a second driver (ILI9341, ST7796) becomes a sibling folder, not a rewrite.
 
 ## Layering
 
@@ -27,7 +27,7 @@ Strict, and worth preserving:
 
 - The **C driver** (`st7789/`) knows nothing about graphics.
 - The **C++ canvas** (`gfx/`) knows nothing about the driver, except
-  `FramebufferCanvas::flush()` — the single seam where pixels reach hardware.
+  `FramebufferCanvas::flush()`, the single seam where pixels reach hardware.
 - The abstract `Canvas` has zero driver dependency, so it is fully host-testable.
 - The hardware seam is a function-pointer ops table (`spi_bus_ops_t`), which is
   what lets a mock stand in for real SPI in the tests.
@@ -43,7 +43,7 @@ make test     # builds and runs all four suites; vendors Unity on first run
 make clean
 ```
 
-Four suites, all host-based — no hardware required:
+Four suites, all host-based, no hardware required:
 
 | Suite | Covers |
 |---|---|
@@ -63,10 +63,3 @@ lib_deps = https://github.com/okeith12/percyus_displays.git
 
 Headers resolve by basename (`st7789.h`, `canvas.hpp`, `screen_manager.hpp`,
 `buttons.hpp`, `storage.h`).
-
-## What deliberately lives elsewhere
-
-Application content stays in the consuming project — sprite assets, concrete
-screens, and the `screen_id` enum that names an app's screens. `ScreenManager`
-is templated on that enum, so each app declares its own without touching the
-package.
